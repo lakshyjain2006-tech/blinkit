@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>BlinkIt - The entire store is in your pocket</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blinkit clone - Groceries, dairy, and fresh produce delivered in minutes. A functional UI clone for educational purposes.">
+    <meta name="keywords" content="Blinkit, grocery app, delivery, clone, fresh food, online shopping">
+    <link rel="preload" href="style.css" as="style">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="javascript:navigate('home');">
+                <img src="images/log.jpg" alt="BlinkIt logo">
+            </a>
+        </div>
+
+        <div class="address">
+            <input type="search" id="Address" placeholder="Enter the delivery address" tabindex="0">
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="productSearch" placeholder="Search for products (e.g., Onions, Milk)" tabindex="0">
+        </div>
+
+        <div class="l-c">
+            <div class="login">
+                <a href="#" id="loginLink" tabindex="0">Login</a>
+            </div>
+
+            <div class="cart-icon">
+                <a href="#" id="cartLink" tabindex="0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: invert(100%); margin-right: 8px;">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 12.08a2 2 0 0 0 1.76 1.62l9.64 1.75a2 2 0 0 0 1.63-1.63L23 6H6"/>
+                    </svg>
+                    My Cart <span id="cartItemCount" style="margin-left: 5px; font-weight: 700;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero-main-banner">
+                <div class="hero-content">
+                    <h1 class="hero-title">Groceries delivered in <span class="highlight">minutes</span>.</h1>
+                    <p class="hero-subtitle">Fresh produce, dairy, snacks & more, straight to your door.</p>
+                    <button class="cta-button" onclick="navigate('home')" tabindex="0">Order Now</button>
+                </div>
+                <img src="images/pan.webp" alt="Delivery Van with Groceries">
+            </section>
+            
+            <section class="small-hero-section">
+                <a href="#"><img src="images/pharmacy.avif" alt="Pharmacy banner for quick medicine delivery"></a>
+                <a href="#"><img src="images/pet.avif" alt="Pet Care banner for pet food and supplies"></a>
+                <a href="#"><img src="images/baby.avif" alt="Baby Care banner for diapers and baby essentials"></a>
+            </section>
+        </div>
+
+        <div class="container">
+            <h2 class="section-heading">Shop by Category</h2>
+            <section class="categories-container">
+                <div id="categoryLinks" role="tablist"></div>
+            </section>
+        </div>
+
+        <div class="container">
+            <h2 id="listingTitle" class="section-heading" style="margin-top: 30px;">Popular Products</h2>
+            <section id="productGrid" role="region" aria-labelledby="listingTitle"></section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="javascript:navigate('home')">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="javascript:navigate('category-Dairy Products')">Dairy Products</a></li>
+                    <li><a href="javascript:navigate('category-Fruits')">Fruits</a></li>
+                    <li><a href="javascript:navigate('category-Vegetables')">Vegetables</a></li>
+                    <li><a href="javascript:navigate('category-Snacks')">Snacks</a></li>
+                    <li><a href="#">Masala, Oil & more</a></li>
+                    <li><a href="#">Personal care</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><img src="images/insta.png" alt="Instagram"></a>
+                    <a href="#"><img src="images/facebook.png" alt="Facebook"></a>
+                    <a href="#"><img src="images/twitter.png" alt="Twitter"></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; Blinkit Clone. All rights reserved. Only for educational purposes.</p>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="modal-overlay">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="cartModalHeading">
+            <h2 id="cartModalHeading" style="color: var(--primary-green);">My Cart Summary</h2>
+            <button id="cartModalCloseButton" class="modal-close-btn" aria-label="Close Cart Modal" tabindex="0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-body);">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+
+            <div class="mb-4 border-b pb-2"></div>
+
+            <div id="cartItemsList"></div>
+            
+            <div id="cartTotal" class="mt-4 pt-4 font-bold text-xl flex justify-between">
+                <span>Total:</span>
+                <span>₹0</span>
+            </div>
+            <button class="w-full mt-4 py-3 checkout-btn" tabindex="0">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="loginModalHeading">
+            <h2 id="loginModalHeading" style="color: var(--primary-green);">Welcome Back!</h2>
+            <button id="loginModalCloseButton" class="modal-close-btn" aria-label="Close Login Modal" tabindex="0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-body);">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+
+            <form class="login-form" onsubmit="console.log('Login attempt prevented by front-end.'); closeModal($loginModal); showTemporaryMessage('Login feature is disabled in this demo.', 'var(--accent-yellow)'); return false;">
+                <input type="tel" placeholder="Enter your 10-digit mobile number" required pattern="[0-9]{10}" maxlength="10" tabindex="0">
+                <button type="submit" tabindex="0">CONTINUE</button>
+                <p>By continuing, you agree to our <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
